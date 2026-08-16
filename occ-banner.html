@@ -19,6 +19,7 @@
     --muted:#8194B0;
     --line:rgba(246,192,74,.18);
     --ok:#4ADE80;
+    --red:#F87171;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:transparent}
@@ -124,6 +125,29 @@
   }
   @keyframes live{0%,100%{opacity:1}50%{opacity:.35}}
 
+  /* right column: radar + station weather */
+  .side{
+    display:flex;flex-direction:column;align-items:center;
+    gap:clamp(14px,1.8vw,20px);
+  }
+  .wx{
+    display:grid;
+    grid-template-columns:auto 18px auto auto auto;
+    align-items:center;
+    column-gap:clamp(9px,1.1vw,14px);
+    row-gap:7px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:clamp(11px,1.05vw,13px);
+    letter-spacing:.04em;
+  }
+  .wx-code{color:var(--gold);font-weight:600;letter-spacing:.1em;}
+  .wx-ico{display:inline-flex;width:16px;height:16px;color:var(--gold-bright);justify-self:center;}
+  .wx-ico svg{width:16px;height:16px;display:block;}
+  .wx-temp{color:var(--text);font-weight:500;font-variant-numeric:tabular-nums;justify-self:end;}
+  .wx-wind{color:var(--muted);font-variant-numeric:tabular-nums;justify-self:end;white-space:nowrap;}
+  .wx-sig{color:var(--amber);font-weight:600;letter-spacing:.06em;justify-self:end;white-space:nowrap;}
+  .wx-sig.alert{color:var(--red);}
+
   /* ---------- right: radar scope ---------- */
   .scope{
     width:clamp(150px,20vw,236px);
@@ -144,8 +168,9 @@
   }
 
   @media (max-width:640px){
-    .banner{grid-template-columns:1fr;justify-items:start}
-    .scope{position:absolute;top:16px;right:14px;width:88px;opacity:.5}
+    .banner{grid-template-columns:1fr}
+    .side{flex-direction:row;align-items:center;gap:20px;justify-content:flex-start;width:100%}
+    .scope{width:112px}
     .eyebrow{white-space:normal}
   }
   @media (prefers-reduced-motion:reduce){
@@ -184,7 +209,8 @@
       </div>
     </div>
 
-    <div class="scope" aria-hidden="true">
+    <div class="side">
+      <div class="scope" aria-hidden="true">
       <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="glow" cx="50%" cy="50%" r="50%">
@@ -255,6 +281,21 @@
         <circle cx="100" cy="100" r="92" fill="none" stroke="#F6C04A" stroke-opacity=".45" stroke-width="1.4"/>
         <circle cx="100" cy="100" r="1.8" fill="#F6C04A"/>
       </svg>
+      </div>
+
+      <div class="wx" id="wx">
+        <span class="wx-code">MBJ</span>
+        <span class="wx-ico" id="mbjIco"></span>
+        <span class="wx-temp" id="mbjTemp">--°</span>
+        <span class="wx-wind" id="mbjWind">—</span>
+        <span class="wx-sig" id="mbjSig"></span>
+
+        <span class="wx-code">KIN</span>
+        <span class="wx-ico" id="kinIco"></span>
+        <span class="wx-temp" id="kinTemp">--°</span>
+        <span class="wx-wind" id="kinWind">—</span>
+        <span class="wx-sig" id="kinSig"></span>
+      </div>
     </div>
   </div>
 
@@ -289,6 +330,80 @@
       zd.classList.toggle('rolled', localDay.format(d) !== zuluDay.format(d));
     }
     tick(); setInterval(tick, 1000);
+
+    // ── Station weather (Open-Meteo: free, no key, CORS-open) ──────────
+    const STATIONS = {
+      mbj:{ lat:18.5037, lon:-77.9134 },   // Sangster Intl, Montego Bay
+      kin:{ lat:17.9357, lon:-76.7875 }    // Norman Manley Intl, Kingston
+    };
+    const hdg = deg => String(Math.round(deg) % 360).padStart(3,'0');
+
+    // WMO weather_code → { label, icon }
+    function wx(code){
+      if(code===0) return ['Clear','sun'];
+      if(code<=2)  return ['P.Cloudy','pcloud'];
+      if(code===3) return ['Cloudy','cloud'];
+      if(code===45||code===48) return ['Fog','fog'];
+      if(code>=95) return ['Storm','storm'];
+      if((code>=51&&code<=67)||(code>=80&&code<=82)) return ['Rain','rain'];
+      if((code>=71&&code<=77)||code===85||code===86) return ['Snow','cloud'];
+      return ['—','cloud'];
+    }
+    function icon(name){
+      const s='stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+      const cloud='<path '+s+' d="M6 16h9a3.2 3.2 0 0 0 .3-6.4A4.3 4.3 0 0 0 7 8.5 3.4 3.4 0 0 0 6 16z"/>';
+      switch(name){
+        case 'sun': return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" '+s+'/><g '+s+'><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></g></svg>';
+        case 'pcloud': return '<svg viewBox="0 0 24 24"><g '+s+'><circle cx="8.5" cy="8" r="3"/><path d="M8.5 2.5v1.5M3 8h1.5M13 8h0M4.6 4.1l1 1"/></g>'+cloud+'</svg>';
+        case 'rain': return '<svg viewBox="0 0 24 24">'+cloud+'<g '+s+'><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/></g></svg>';
+        case 'storm': return '<svg viewBox="0 0 24 24">'+cloud+'<path '+s+' d="M12 17l-2 3h3l-2 3"/></svg>';
+        case 'fog': return '<svg viewBox="0 0 24 24"><g '+s+'><path d="M4 9h16M4 13h16M6 17h12M6 5h12"/></g></svg>';
+        default: return '<svg viewBox="0 0 24 24">'+cloud+'</svg>';
+      }
+    }
+
+    async function fetchStation(id){
+      const s = STATIONS[id];
+      const url='https://api.open-meteo.com/v1/forecast?latitude='+s.lat+'&longitude='+s.lon
+              +'&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m'
+              +'&wind_speed_unit=kn&timezone=America%2FJamaica';
+      const r=await fetch(url,{cache:'no-store'});
+      if(!r.ok) throw new Error(id+' '+r.status);
+      return await r.json();
+    }
+    async function loadWx(){
+      const results = await Promise.allSettled([fetchStation('mbj'), fetchStation('kin')]);
+      const ids=['mbj','kin'];
+      results.forEach((res,i)=>{
+        if(res.status==='fulfilled') paintWx(ids[i], res.value);
+        else { console.error('Weather fetch failed:',res.reason); failWx(ids[i]); }
+      });
+    }
+    // WMO weather_code → METAR-style significant weather ('' when none significant)
+    function sigwx(code){
+      const M={45:'FG',48:'FG',51:'-DZ',53:'DZ',55:'+DZ',56:'FZDZ',57:'FZDZ',
+        61:'-RA',63:'RA',65:'+RA',66:'FZRA',67:'FZRA',71:'-SN',73:'SN',75:'+SN',77:'SG',
+        80:'-SHRA',81:'SHRA',82:'+SHRA',85:'SHSN',86:'SHSN',95:'TSRA',96:'TSRA GR',99:'+TSRA GR'};
+      return M[code]||'';
+    }
+    function failWx(id){
+      document.getElementById(id+'Temp').textContent='--°';
+      document.getElementById(id+'Wind').textContent='N/A';
+      document.getElementById(id+'Sig').textContent='';
+    }
+    function paintWx(id,row){
+      if(!row||!row.current) return failWx(id);
+      const c=row.current;
+      const ic=wx(c.weather_code)[1];
+      document.getElementById(id+'Ico').innerHTML=icon(ic);
+      document.getElementById(id+'Temp').textContent=Math.round(c.temperature_2m)+'°';
+      document.getElementById(id+'Wind').textContent=hdg(c.wind_direction_10m)+'/'+String(Math.round(c.wind_speed_10m)).padStart(2,'0')+'kt';
+      const sig=sigwx(c.weather_code);
+      const se=document.getElementById(id+'Sig');
+      se.textContent=sig;
+      se.classList.toggle('alert', /TS|\+/.test(sig));
+    }
+    loadWx(); setInterval(loadWx, 15*60*1000);   // refresh every 15 min
   </script>
 </body>
 </html>
