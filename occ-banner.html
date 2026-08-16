@@ -99,9 +99,19 @@
     color:var(--muted);
     letter-spacing:.06em;
   }
-  .meta .stn{color:var(--text);font-weight:500;}
-  .meta .vsep{width:1px;height:15px;background:var(--line);}
-  .meta .zulu{color:var(--gold-bright);font-weight:500;}
+  .meta .vsep{width:1px;height:40px;background:var(--line);}
+  .meta .clk{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;}
+  .meta .lbl{
+    font-size:.72em;letter-spacing:.18em;color:var(--muted);
+  }
+  .meta .t{
+    font-size:1.5em;font-weight:500;line-height:1;
+    color:var(--gold-bright);
+    font-variant-numeric:tabular-nums;letter-spacing:.02em;
+  }
+  .meta .d{font-size:.82em;letter-spacing:.1em;color:var(--muted);}
+  .meta .d.rolled{color:var(--gold-bright);}
+  .meta .d.rolled::after{content:" +1";font-size:.85em;opacity:.85;}
   .status{
     display:inline-flex;align-items:center;gap:8px;
     color:var(--ok);letter-spacing:.16em;font-size:.92em;
@@ -158,11 +168,17 @@
       <div class="rule"></div>
 
       <div class="meta">
-        <span><span class="stn">MBJ</span> / <span class="stn">KIN</span></span>
+        <span class="clk">
+          <span class="lbl">LCL</span>
+          <span class="t" id="local">--:--:--</span>
+          <span class="d" id="localDate">--- --</span>
+        </span>
         <span class="vsep"></span>
-        <span>UTC&minus;5</span>
-        <span class="vsep"></span>
-        <span class="zulu" id="zulu">--:--Z</span>
+        <span class="clk">
+          <span class="lbl">ZULU</span>
+          <span class="t zulu" id="zulu">--:--:--</span>
+          <span class="d" id="zuluDate">--- --</span>
+        </span>
         <span class="vsep"></span>
         <span class="status"><span class="live"></span>Live</span>
       </div>
@@ -243,14 +259,36 @@
   </div>
 
   <script>
-    // Live Zulu (UTC) clock
+    // Live clocks: local pinned to station time (America/Jamaica), plus Zulu (UTC), each with its own date
     const z = document.getElementById('zulu');
+    const l = document.getElementById('local');
+    const ld = document.getElementById('localDate');
+    const zd = document.getElementById('zuluDate');
+    const p = n => String(n).padStart(2,'0');
+
+    const localTime = new Intl.DateTimeFormat('en-GB', {
+      timeZone:'America/Jamaica', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false
+    });
+    const localDate = new Intl.DateTimeFormat('en-GB', {
+      timeZone:'America/Jamaica', weekday:'short', day:'2-digit', month:'short'
+    });
+    const zuluDate = new Intl.DateTimeFormat('en-GB', {
+      timeZone:'UTC', weekday:'short', day:'2-digit', month:'short'
+    });
+    const localDay = new Intl.DateTimeFormat('en-GB', { timeZone:'America/Jamaica', day:'numeric' });
+    const zuluDay  = new Intl.DateTimeFormat('en-GB', { timeZone:'UTC', day:'numeric' });
+    const clean = s => s.replace(',','').toUpperCase();
+
     function tick(){
       const d = new Date();
-      const p = n => String(n).padStart(2,'0');
-      z.textContent = p(d.getUTCHours())+':'+p(d.getUTCMinutes())+'Z';
+      z.textContent = p(d.getUTCHours())+':'+p(d.getUTCMinutes())+':'+p(d.getUTCSeconds());
+      l.textContent = localTime.format(d);
+      ld.textContent = clean(localDate.format(d));
+      zd.textContent = clean(zuluDate.format(d));
+      // Zulu on a later calendar day than local (the midnight-rollover window) → flag it
+      zd.classList.toggle('rolled', localDay.format(d) !== zuluDay.format(d));
     }
-    tick(); setInterval(tick, 15000);
+    tick(); setInterval(tick, 1000);
   </script>
 </body>
 </html>
