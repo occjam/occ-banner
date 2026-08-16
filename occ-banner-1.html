@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OCC Jamaica — Banner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink-0:#071120;
+    --ink-1:#0B1B30;
+    --ink-2:#102743;
+    --gold:#F6C04A;
+    --gold-bright:#FFD873;
+    --amber:#FFB02E;
+    --text:#EEF3FA;
+    --muted:#8194B0;
+    --line:rgba(246,192,74,.18);
+    --ok:#4ADE80;
+    --red:#F87171;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  body{
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:14px;
+  }
+
+  .banner{
+    position:relative;
+    overflow:hidden;
+    border-radius:14px;
+    border:1px solid var(--line);
+    background:
+      radial-gradient(120% 140% at 82% 30%, rgba(255,176,46,.10), transparent 55%),
+      linear-gradient(135deg, var(--ink-2) 0%, var(--ink-1) 42%, var(--ink-0) 100%);
+    box-shadow:0 20px 60px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.04);
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:center;
+    gap:24px;
+    padding:clamp(24px,3.4vw,44px) clamp(26px,3.6vw,52px);
+    min-height:clamp(210px,25vw,290px);
+  }
+  /* top hairline glow */
+  .banner::before{
+    content:"";
+    position:absolute;top:0;left:8%;right:8%;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    opacity:.55;
+  }
+
+  /* ---------- left: identity ---------- */
+  .id{min-width:0}
+  .eyebrow{
+    display:flex;align-items:center;gap:10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:clamp(10px,1vw,12.5px);
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:clamp(12px,1.6vw,18px);
+    white-space:nowrap;
+  }
+  .eyebrow .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 10px 1px rgba(246,192,74,.7);
+    flex:none;
+  }
+  .eyebrow .sep{color:var(--line);}
+
+  h1{
+    font-weight:700;
+    font-size:clamp(30px,5.4vw,64px);
+    line-height:.98;
+    letter-spacing:-.02em;
+    color:var(--text);
+  }
+  h1 .accent{
+    color:var(--gold);
+    text-shadow:0 0 34px rgba(246,192,74,.35);
+  }
+
+  .rule{
+    height:2px;width:clamp(120px,18vw,240px);
+    margin:clamp(16px,2vw,22px) 0 clamp(14px,1.8vw,18px);
+    background:linear-gradient(90deg,var(--gold),rgba(246,192,74,0));
+    border-radius:2px;
+  }
+
+  .meta{
+    display:flex;align-items:center;flex-wrap:wrap;
+    gap:clamp(12px,1.6vw,20px);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:clamp(11px,1.05vw,13.5px);
+    color:var(--muted);
+    letter-spacing:.06em;
+  }
+  .meta .vsep{width:1px;height:40px;background:var(--line);}
+  .meta .clk{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;}
+  .meta .lbl{
+    font-size:.72em;letter-spacing:.18em;color:var(--muted);
+  }
+  .meta .t{
+    font-size:1.5em;font-weight:500;line-height:1;
+    color:var(--gold-bright);
+    font-variant-numeric:tabular-nums;letter-spacing:.02em;
+  }
+  .meta .d{font-size:.82em;letter-spacing:.1em;color:var(--muted);}
+  .meta .d.rolled{color:var(--gold-bright);}
+  .meta .d.rolled::after{content:" +1";font-size:.85em;opacity:.85;}
+  .status{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--ok);letter-spacing:.16em;font-size:.92em;
+    text-transform:uppercase;
+  }
+  .status .live{
+    width:7px;height:7px;border-radius:50%;background:var(--ok);
+    box-shadow:0 0 8px 1px rgba(74,222,128,.8);
+    animation:live 2.4s ease-in-out infinite;
+  }
+  @keyframes live{0%,100%{opacity:1}50%{opacity:.35}}
+
+  /* right column: radar + station weather */
+  .side{
+    display:flex;flex-direction:column;align-items:center;
+    gap:clamp(14px,1.8vw,20px);
+  }
+  .wx{
+    display:grid;
+    grid-template-columns:auto 18px auto auto auto;
+    align-items:center;
+    column-gap:clamp(9px,1.1vw,14px);
+    row-gap:7px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:clamp(11px,1.05vw,13px);
+    letter-spacing:.04em;
+  }
+  .wx-code{color:var(--gold);font-weight:600;letter-spacing:.1em;}
+  .wx-ico{display:inline-flex;width:16px;height:16px;color:var(--gold-bright);justify-self:center;}
+  .wx-ico svg{width:16px;height:16px;display:block;}
+  .wx-temp{color:var(--text);font-weight:500;font-variant-numeric:tabular-nums;justify-self:end;}
+  .wx-wind{color:var(--muted);font-variant-numeric:tabular-nums;justify-self:end;white-space:nowrap;}
+  .wx-sig{color:var(--amber);font-weight:600;letter-spacing:.06em;justify-self:end;white-space:nowrap;}
+  .wx-sig.alert{color:var(--red);}
+
+  /* ---------- right: radar scope ---------- */
+  .scope{
+    width:clamp(150px,20vw,236px);
+    aspect-ratio:1/1;
+    flex:none;
+  }
+  .scope svg{width:100%;height:100%;display:block}
+
+  .sweep{transform-origin:100px 100px;animation:sweep 5s linear infinite}
+  @keyframes sweep{to{transform:rotate(360deg)}}
+
+  .blip{transform-origin:center;animation:ping 5s ease-in-out infinite}
+  .blip.b2{animation-delay:2.5s}
+  @keyframes ping{
+    0%,55%,100%{opacity:.55}
+    62%{opacity:1}
+    78%{opacity:.85}
+  }
+
+  @media (max-width:640px){
+    .banner{grid-template-columns:1fr}
+    .side{flex-direction:row;align-items:center;gap:20px;justify-content:flex-start;width:100%}
+    .scope{width:112px}
+    .eyebrow{white-space:normal}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sweep,.blip,.status .live{animation:none}
+    .sweep{opacity:.85}
+  }
+</style>
+</head>
+<body>
+  <div class="banner" role="img" aria-label="Menzies AJAS Flight Operations Portal — Operations Control Center, Jamaica. Stations MBJ and KIN.">
+
+    <div class="id">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        Menzies AJAS Ltd <span class="sep">·</span> Flight Operations Portal
+      </div>
+
+      <h1>Operations Control<br>Center <span class="accent">Jamaica</span></h1>
+
+      <div class="rule"></div>
+
+      <div class="meta">
+        <span class="clk">
+          <span class="lbl">LCL</span>
+          <span class="t" id="local">--:--:--</span>
+          <span class="d" id="localDate">--- --</span>
+        </span>
+        <span class="vsep"></span>
+        <span class="clk">
+          <span class="lbl">ZULU</span>
+          <span class="t zulu" id="zulu">--:--:--</span>
+          <span class="d" id="zuluDate">--- --</span>
+        </span>
+        <span class="vsep"></span>
+        <span class="status"><span class="live"></span>Live</span>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="scope" aria-hidden="true">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFB02E" stop-opacity=".14"/>
+            <stop offset="70%" stop-color="#FFB02E" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="wedge" x1="100" y1="100" x2="100" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFB02E" stop-opacity=".38"/>
+            <stop offset="100%" stop-color="#FFB02E" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="dish"><circle cx="100" cy="100" r="92"/></clipPath>
+        </defs>
+
+        <circle cx="100" cy="100" r="92" fill="url(#glow)"/>
+
+        <g clip-path="url(#dish)">
+          <!-- range rings -->
+          <g fill="none" stroke="#F6C04A" stroke-opacity=".16">
+            <circle cx="100" cy="100" r="30"/>
+            <circle cx="100" cy="100" r="58"/>
+            <circle cx="100" cy="100" r="86"/>
+          </g>
+          <!-- bearing lines -->
+          <g stroke="#F6C04A" stroke-opacity=".10">
+            <line x1="100" y1="8" x2="100" y2="192"/>
+            <line x1="8" y1="100" x2="192" y2="100"/>
+            <line x1="34" y1="34" x2="166" y2="166"/>
+            <line x1="166" y1="34" x2="34" y2="166"/>
+          </g>
+
+          <!-- abstracted Jamaica -->
+          <path d="M44,112
+                   C40,104 48,98 58,97
+                   C66,96 72,92 84,92
+                   C96,92 104,88 118,89
+                   C132,90 146,94 156,100
+                   C162,104 160,110 152,113
+                   C144,116 138,118 126,118
+                   C112,119 104,122 90,121
+                   C74,120 62,120 54,118
+                   C48,116 46,116 44,112 Z"
+                fill="#F6C04A" fill-opacity=".07"
+                stroke="#F6C04A" stroke-opacity=".38" stroke-width="1.1"/>
+
+          <!-- rotating sweep -->
+          <g class="sweep">
+            <path d="M100,100 L100,8 A92,92 0 0,1 168,38 Z" fill="url(#wedge)"/>
+            <line x1="100" y1="100" x2="100" y2="8" stroke="#FFC24D" stroke-width="1.4" stroke-opacity=".9"/>
+          </g>
+        </g>
+
+        <!-- station blips (above sweep) -->
+        <g class="blip">
+          <circle cx="72" cy="99" r="8" fill="#FFB02E" fill-opacity=".22"/>
+          <circle cx="72" cy="99" r="3.1" fill="#FFD873"/>
+        </g>
+        <g class="blip b2">
+          <circle cx="132" cy="110" r="8" fill="#FFB02E" fill-opacity=".22"/>
+          <circle cx="132" cy="110" r="3.1" fill="#FFD873"/>
+        </g>
+        <!-- station labels -->
+        <text x="72" y="88" text-anchor="middle" font-family="'IBM Plex Mono',monospace"
+              font-size="9" fill="#EEF3FA" letter-spacing="1">MBJ</text>
+        <text x="132" y="126" text-anchor="middle" font-family="'IBM Plex Mono',monospace"
+              font-size="9" fill="#EEF3FA" letter-spacing="1">KIN</text>
+
+        <!-- scope rim -->
+        <circle cx="100" cy="100" r="92" fill="none" stroke="#F6C04A" stroke-opacity=".45" stroke-width="1.4"/>
+        <circle cx="100" cy="100" r="1.8" fill="#F6C04A"/>
+      </svg>
+      </div>
+
+      <div class="wx" id="wx">
+        <span class="wx-code">MBJ</span>
+        <span class="wx-ico" id="mbjIco"></span>
+        <span class="wx-temp" id="mbjTemp">--°</span>
+        <span class="wx-wind" id="mbjWind">—</span>
+        <span class="wx-sig" id="mbjSig"></span>
+
+        <span class="wx-code">KIN</span>
+        <span class="wx-ico" id="kinIco"></span>
+        <span class="wx-temp" id="kinTemp">--°</span>
+        <span class="wx-wind" id="kinWind">—</span>
+        <span class="wx-sig" id="kinSig"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Live clocks: local pinned to station time (America/Jamaica), plus Zulu (UTC), each with its own date
+    const z = document.getElementById('zulu');
+    const l = document.getElementById('local');
+    const ld = document.getElementById('localDate');
+    const zd = document.getElementById('zuluDate');
+    const p = n => String(n).padStart(2,'0');
+
+    const localTime = new Intl.DateTimeFormat('en-GB', {
+      timeZone:'America/Jamaica', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false
+    });
+    const localDate = new Intl.DateTimeFormat('en-GB', {
+      timeZone:'America/Jamaica', weekday:'short', day:'2-digit', month:'short'
+    });
+    const zuluDate = new Intl.DateTimeFormat('en-GB', {
+      timeZone:'UTC', weekday:'short', day:'2-digit', month:'short'
+    });
+    const localDay = new Intl.DateTimeFormat('en-GB', { timeZone:'America/Jamaica', day:'numeric' });
+    const zuluDay  = new Intl.DateTimeFormat('en-GB', { timeZone:'UTC', day:'numeric' });
+    const clean = s => s.replace(',','').toUpperCase();
+
+    function tick(){
+      const d = new Date();
+      z.textContent = p(d.getUTCHours())+':'+p(d.getUTCMinutes())+':'+p(d.getUTCSeconds());
+      l.textContent = localTime.format(d);
+      ld.textContent = clean(localDate.format(d));
+      zd.textContent = clean(zuluDate.format(d));
+      // Zulu on a later calendar day than local (the midnight-rollover window) → flag it
+      zd.classList.toggle('rolled', localDay.format(d) !== zuluDay.format(d));
+    }
+    tick(); setInterval(tick, 1000);
+
+    // ── Station weather (Open-Meteo: free, no key, CORS-open) ──────────
+    const STATIONS = {
+      mbj:{ lat:18.5037, lon:-77.9134 },   // Sangster Intl, Montego Bay
+      kin:{ lat:17.9357, lon:-76.7875 }    // Norman Manley Intl, Kingston
+    };
+    const hdg = deg => String(Math.round(deg) % 360).padStart(3,'0');
+
+    // WMO weather_code → { label, icon }
+    function wx(code){
+      if(code===0) return ['Clear','sun'];
+      if(code<=2)  return ['P.Cloudy','pcloud'];
+      if(code===3) return ['Cloudy','cloud'];
+      if(code===45||code===48) return ['Fog','fog'];
+      if(code>=95) return ['Storm','storm'];
+      if((code>=51&&code<=67)||(code>=80&&code<=82)) return ['Rain','rain'];
+      if((code>=71&&code<=77)||code===85||code===86) return ['Snow','cloud'];
+      return ['—','cloud'];
+    }
+    function icon(name){
+      const s='stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+      const cloud='<path '+s+' d="M6 16h9a3.2 3.2 0 0 0 .3-6.4A4.3 4.3 0 0 0 7 8.5 3.4 3.4 0 0 0 6 16z"/>';
+      switch(name){
+        case 'sun': return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" '+s+'/><g '+s+'><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></g></svg>';
+        case 'pcloud': return '<svg viewBox="0 0 24 24"><g '+s+'><circle cx="8.5" cy="8" r="3"/><path d="M8.5 2.5v1.5M3 8h1.5M13 8h0M4.6 4.1l1 1"/></g>'+cloud+'</svg>';
+        case 'rain': return '<svg viewBox="0 0 24 24">'+cloud+'<g '+s+'><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/></g></svg>';
+        case 'storm': return '<svg viewBox="0 0 24 24">'+cloud+'<path '+s+' d="M12 17l-2 3h3l-2 3"/></svg>';
+        case 'fog': return '<svg viewBox="0 0 24 24"><g '+s+'><path d="M4 9h16M4 13h16M6 17h12M6 5h12"/></g></svg>';
+        default: return '<svg viewBox="0 0 24 24">'+cloud+'</svg>';
+      }
+    }
+
+    async function fetchStation(id){
+      const s = STATIONS[id];
+      const url='https://api.open-meteo.com/v1/forecast?latitude='+s.lat+'&longitude='+s.lon
+              +'&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m'
+              +'&wind_speed_unit=kn&timezone=America%2FJamaica';
+      const r=await fetch(url,{cache:'no-store'});
+      if(!r.ok) throw new Error(id+' '+r.status);
+      return await r.json();
+    }
+    async function loadWx(){
+      const results = await Promise.allSettled([fetchStation('mbj'), fetchStation('kin')]);
+      const ids=['mbj','kin'];
+      results.forEach((res,i)=>{
+        if(res.status==='fulfilled') paintWx(ids[i], res.value);
+        else { console.error('Weather fetch failed:',res.reason); failWx(ids[i]); }
+      });
+    }
+    // WMO weather_code → METAR-style significant weather ('' when none significant)
+    function sigwx(code){
+      const M={45:'FG',48:'FG',51:'-DZ',53:'DZ',55:'+DZ',56:'FZDZ',57:'FZDZ',
+        61:'-RA',63:'RA',65:'+RA',66:'FZRA',67:'FZRA',71:'-SN',73:'SN',75:'+SN',77:'SG',
+        80:'-SHRA',81:'SHRA',82:'+SHRA',85:'SHSN',86:'SHSN',95:'TSRA',96:'TSRA GR',99:'+TSRA GR'};
+      return M[code]||'';
+    }
+    function failWx(id){
+      document.getElementById(id+'Temp').textContent='--°';
+      document.getElementById(id+'Wind').textContent='N/A';
+      document.getElementById(id+'Sig').textContent='';
+    }
+    function paintWx(id,row){
+      if(!row||!row.current) return failWx(id);
+      const c=row.current;
+      const ic=wx(c.weather_code)[1];
+      document.getElementById(id+'Ico').innerHTML=icon(ic);
+      document.getElementById(id+'Temp').textContent=Math.round(c.temperature_2m)+'°';
+      document.getElementById(id+'Wind').textContent=hdg(c.wind_direction_10m)+'/'+String(Math.round(c.wind_speed_10m)).padStart(2,'0')+'kt';
+      const sig=sigwx(c.weather_code);
+      const se=document.getElementById(id+'Sig');
+      se.textContent=sig;
+      se.classList.toggle('alert', /TS|\+/.test(sig));
+    }
+    loadWx(); setInterval(loadWx, 15*60*1000);   // refresh every 15 min
+  </script>
+</body>
+</html>
