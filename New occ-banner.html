@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OCC Jamaica — Banner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink-0:#071120;
+    --ink-1:#0B1B30;
+    --ink-2:#102743;
+    --gold:#F6C04A;
+    --gold-bright:#FFD873;
+    --amber:#FFB02E;
+    --text:#EEF3FA;
+    --muted:#8194B0;
+    --line:rgba(246,192,74,.18);
+    --ok:#4ADE80;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  body{
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:14px;
+  }
+
+  .banner{
+    position:relative;
+    overflow:hidden;
+    border-radius:14px;
+    border:1px solid var(--line);
+    background:
+      radial-gradient(120% 140% at 82% 30%, rgba(255,176,46,.10), transparent 55%),
+      linear-gradient(135deg, var(--ink-2) 0%, var(--ink-1) 42%, var(--ink-0) 100%);
+    box-shadow:0 20px 60px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.04);
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:center;
+    gap:24px;
+    padding:clamp(24px,3.4vw,44px) clamp(26px,3.6vw,52px);
+    min-height:clamp(210px,25vw,290px);
+  }
+  /* top hairline glow */
+  .banner::before{
+    content:"";
+    position:absolute;top:0;left:8%;right:8%;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    opacity:.55;
+  }
+
+  /* ---------- left: identity ---------- */
+  .id{min-width:0}
+  .eyebrow{
+    display:flex;align-items:center;gap:10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:clamp(10px,1vw,12.5px);
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:clamp(12px,1.6vw,18px);
+    white-space:nowrap;
+  }
+  .eyebrow .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 10px 1px rgba(246,192,74,.7);
+    flex:none;
+  }
+  .eyebrow .sep{color:var(--line);}
+
+  h1{
+    font-weight:700;
+    font-size:clamp(30px,5.4vw,64px);
+    line-height:.98;
+    letter-spacing:-.02em;
+    color:var(--text);
+  }
+  h1 .accent{
+    color:var(--gold);
+    text-shadow:0 0 34px rgba(246,192,74,.35);
+  }
+
+  .rule{
+    height:2px;width:clamp(120px,18vw,240px);
+    margin:clamp(16px,2vw,22px) 0 clamp(14px,1.8vw,18px);
+    background:linear-gradient(90deg,var(--gold),rgba(246,192,74,0));
+    border-radius:2px;
+  }
+
+  .meta{
+    display:flex;align-items:center;flex-wrap:wrap;
+    gap:clamp(12px,1.6vw,20px);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:clamp(11px,1.05vw,13.5px);
+    color:var(--muted);
+    letter-spacing:.06em;
+  }
+  .meta .stn{color:var(--text);font-weight:500;}
+  .meta .vsep{width:1px;height:15px;background:var(--line);}
+  .meta .zulu{color:var(--gold-bright);font-weight:500;}
+  .status{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--ok);letter-spacing:.16em;font-size:.92em;
+    text-transform:uppercase;
+  }
+  .status .live{
+    width:7px;height:7px;border-radius:50%;background:var(--ok);
+    box-shadow:0 0 8px 1px rgba(74,222,128,.8);
+    animation:live 2.4s ease-in-out infinite;
+  }
+  @keyframes live{0%,100%{opacity:1}50%{opacity:.35}}
+
+  /* ---------- right: radar scope ---------- */
+  .scope{
+    width:clamp(150px,20vw,236px);
+    aspect-ratio:1/1;
+    flex:none;
+  }
+  .scope svg{width:100%;height:100%;display:block}
+
+  .sweep{transform-origin:100px 100px;animation:sweep 5s linear infinite}
+  @keyframes sweep{to{transform:rotate(360deg)}}
+
+  .blip{transform-origin:center;animation:ping 5s ease-in-out infinite}
+  .blip.b2{animation-delay:2.5s}
+  @keyframes ping{
+    0%,55%,100%{opacity:.55}
+    62%{opacity:1}
+    78%{opacity:.85}
+  }
+
+  @media (max-width:640px){
+    .banner{grid-template-columns:1fr;justify-items:start}
+    .scope{position:absolute;top:16px;right:14px;width:88px;opacity:.5}
+    .eyebrow{white-space:normal}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sweep,.blip,.status .live{animation:none}
+    .sweep{opacity:.85}
+  }
+</style>
+</head>
+<body>
+  <div class="banner" role="img" aria-label="Menzies AJAS Flight Operations Portal — Operations Control Center, Jamaica. Stations MBJ and KIN.">
+
+    <div class="id">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        Menzies AJAS Ltd <span class="sep">·</span> Flight Operations Portal
+      </div>
+
+      <h1>Operations Control<br>Center <span class="accent">Jamaica</span></h1>
+
+      <div class="rule"></div>
+
+      <div class="meta">
+        <span><span class="stn">MBJ</span> / <span class="stn">KIN</span></span>
+        <span class="vsep"></span>
+        <span>UTC&minus;5</span>
+        <span class="vsep"></span>
+        <span class="zulu" id="zulu">--:--Z</span>
+        <span class="vsep"></span>
+        <span class="status"><span class="live"></span>Live</span>
+      </div>
+    </div>
+
+    <div class="scope" aria-hidden="true">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFB02E" stop-opacity=".14"/>
+            <stop offset="70%" stop-color="#FFB02E" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="wedge" x1="100" y1="100" x2="100" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFB02E" stop-opacity=".38"/>
+            <stop offset="100%" stop-color="#FFB02E" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="dish"><circle cx="100" cy="100" r="92"/></clipPath>
+        </defs>
+
+        <circle cx="100" cy="100" r="92" fill="url(#glow)"/>
+
+        <g clip-path="url(#dish)">
+          <!-- range rings -->
+          <g fill="none" stroke="#F6C04A" stroke-opacity=".16">
+            <circle cx="100" cy="100" r="30"/>
+            <circle cx="100" cy="100" r="58"/>
+            <circle cx="100" cy="100" r="86"/>
+          </g>
+          <!-- bearing lines -->
+          <g stroke="#F6C04A" stroke-opacity=".10">
+            <line x1="100" y1="8" x2="100" y2="192"/>
+            <line x1="8" y1="100" x2="192" y2="100"/>
+            <line x1="34" y1="34" x2="166" y2="166"/>
+            <line x1="166" y1="34" x2="34" y2="166"/>
+          </g>
+
+          <!-- abstracted Jamaica -->
+          <path d="M44,112
+                   C40,104 48,98 58,97
+                   C66,96 72,92 84,92
+                   C96,92 104,88 118,89
+                   C132,90 146,94 156,100
+                   C162,104 160,110 152,113
+                   C144,116 138,118 126,118
+                   C112,119 104,122 90,121
+                   C74,120 62,120 54,118
+                   C48,116 46,116 44,112 Z"
+                fill="#F6C04A" fill-opacity=".07"
+                stroke="#F6C04A" stroke-opacity=".38" stroke-width="1.1"/>
+
+          <!-- rotating sweep -->
+          <g class="sweep">
+            <path d="M100,100 L100,8 A92,92 0 0,1 168,38 Z" fill="url(#wedge)"/>
+            <line x1="100" y1="100" x2="100" y2="8" stroke="#FFC24D" stroke-width="1.4" stroke-opacity=".9"/>
+          </g>
+        </g>
+
+        <!-- station blips (above sweep) -->
+        <g class="blip">
+          <circle cx="72" cy="99" r="8" fill="#FFB02E" fill-opacity=".22"/>
+          <circle cx="72" cy="99" r="3.1" fill="#FFD873"/>
+        </g>
+        <g class="blip b2">
+          <circle cx="132" cy="110" r="8" fill="#FFB02E" fill-opacity=".22"/>
+          <circle cx="132" cy="110" r="3.1" fill="#FFD873"/>
+        </g>
+        <!-- station labels -->
+        <text x="72" y="88" text-anchor="middle" font-family="'IBM Plex Mono',monospace"
+              font-size="9" fill="#EEF3FA" letter-spacing="1">MBJ</text>
+        <text x="132" y="126" text-anchor="middle" font-family="'IBM Plex Mono',monospace"
+              font-size="9" fill="#EEF3FA" letter-spacing="1">KIN</text>
+
+        <!-- scope rim -->
+        <circle cx="100" cy="100" r="92" fill="none" stroke="#F6C04A" stroke-opacity=".45" stroke-width="1.4"/>
+        <circle cx="100" cy="100" r="1.8" fill="#F6C04A"/>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    // Live Zulu (UTC) clock
+    const z = document.getElementById('zulu');
+    function tick(){
+      const d = new Date();
+      const p = n => String(n).padStart(2,'0');
+      z.textContent = p(d.getUTCHours())+':'+p(d.getUTCMinutes())+'Z';
+    }
+    tick(); setInterval(tick, 15000);
+  </script>
+</body>
+</html>
